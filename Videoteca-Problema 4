@@ -1,0 +1,38 @@
+# Erikson Alexander Diaz Ledesma 
+# Grupo: 690 
+# Ingenieria Electronica 
+# Codigo Fuente: Autoria propia 
+
+CATALOGO = [
+    {"Nombre": "Pelicula A", "Año": 1986, "Clasificación": 10, "Género": "Acción"},
+    {"Nombre": "Pelicula B", "Año": 1990, "Clasificación": 6, "Género": "Comedia"},
+    {"Nombre": "Pelicula C", "Año": 1995, "Clasificación": 9, "Género": "Drama"},
+    {"Nombre": "Pelicula D", "Año": 2000, "Clasificación": 7, "Género": "Terror"},
+    {"Nombre": "Pelicula E", "Año": 2005, "Clasificación": 6, "Género": "Romance"},
+    {"Nombre": "Pelicula F", "Año": 2010, "Clasificación": 9, "Género": "Ciencia Ficción"},
+    {"Nombre": "Pelicula G", "Año": 2015, "Clasificación": 8, "Género": "Animación"},
+    {"Nombre": "Pelicula H", "Año": 2020, "Clasificación": 10, "Género": "Documental"},
+]
+
+UMBRAL_DE_CLASIFICACION = 8
+UMBRAL_DE_AÑO = 2000
+
+def contar_titulos(catalogo, umbral_clasificacion, umbral_año):
+    CONTADOR = 0
+
+    for pelicula in CATALOGO:
+        if pelicula["Clasificación"] >= UMBRAL_DE_CLASIFICACION and pelicula["Año"] >= UMBRAL_DE_AÑO:
+            CONTADOR += 1
+
+            print(f"""
+Nombre: {pelicula["Nombre"]}
+Año: {pelicula["Año"]}
+Clasificación: {pelicula["Clasificación"]}
+Género: {pelicula["Género"]}
+""")
+
+    return CONTADOR
+
+RESULTADO = contar_titulos(CATALOGO, UMBRAL_DE_CLASIFICACION, UMBRAL_DE_AÑO)
+
+print("Número de títulos que cumplen con los criterios:", RESULTADO)
